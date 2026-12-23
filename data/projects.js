@@ -242,9 +242,11 @@ export const PROJECTS = [
     year: '2026',
     role: 'Data model, SQL, API, and front end',
     stack: ['React 19', 'Node.js', 'Express', 'Amazon Athena', 'Amazon S3', 'DuckDB', 'Docker'],
-    cover: { src: '/images/recruitment-hub/overview.webp', frame: 'browser', label: 'recruitment.vercel.app' },
+    cover: { src: '/images/recruitment-hub/overview.webp', frame: 'browser', label: 'Recruitment Hub' },
     github: `${GH}/RecruitmentDashboard`,
-    live: { href: 'https://recruitment-qsnf6dtdm-vamshikrish.vercel.app/#overview', host: 'Vercel' },
+    // The deployment asks visitors to log in to Vercel. Put the link back once it is public:
+    // live: { href: 'https://recruitment-qsnf6dtdm-vamshikrish.vercel.app/#overview', host: 'Vercel' },
+    live: null,
     caseId: 'recruitment-hub',
   },
   {

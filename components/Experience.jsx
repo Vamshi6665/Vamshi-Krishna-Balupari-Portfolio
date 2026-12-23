@@ -3,7 +3,7 @@ import { ROLES, ROLE_PROJECTS } from '../data/experience'
 
 export default function Experience() {
   return (
-    <section id="experience" aria-labelledby="exp-title" className="py-20 md:py-28">
+    <section id="experience" aria-labelledby="exp-title" className="pt-4 pb-20 md:pb-24">
       <div className="max-w-page mx-auto px-5 md:px-8">
         <h2 id="exp-title" className="font-disp text-[32px] md:text-[40px] tracking-[-0.02em]">Experience</h2>
         <div className="mt-10">
@@ -17,8 +17,13 @@ export default function Experience() {
                 <p className="mt-4 font-serif text-[18.5px] leading-[1.5] text-ink/85">{r.front}</p>
               </div>
               <div>
+                {r.results && (
+                  <dl className="mb-6 grid sm:grid-cols-3 gap-x-8 gap-y-4">
+                    {r.results.map((m) => <div key={m.label} className="flex flex-col-reverse justify-end"><dt className="mt-1.5 text-[14.5px] leading-snug text-muted">{m.label}</dt><dd className="font-disp text-[38px] leading-none tracking-[-0.03em] text-indigo">{m.value}</dd></div>)}
+                  </dl>
+                )}
                 {ROLE_PROJECTS.filter((p) => p.via === r.org).map((p, i) => (
-                  <details key={p.title} open={i === 0} className="border-b border-ink/15 first:border-t lg:first:border-t-0">
+                  <details key={p.title} open={i === 0 && ROLE_PROJECTS.filter((x) => x.via === r.org).length > 1} className="border-b border-ink/15 first:border-t lg:first:border-t-0">
                     <summary className="flex items-start justify-between gap-5 py-5 hover:text-indigo">
                       <span>
                         <span className="block text-[15px] text-muted">{p.client}</span>

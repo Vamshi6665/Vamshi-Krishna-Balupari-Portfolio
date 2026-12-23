@@ -2,16 +2,14 @@
 import { Button, Icon } from './ui'
 import { Stroke, replayInk } from './Ink'
 import { PROFILE } from '../data/content'
-import { PROJECTS } from '../data/projects'
 
 export default function Hero() {
-  const live = PROJECTS.filter((p) => p.live)
   return (
-    <section id="home" aria-labelledby="hero-title" className="pt-[190px] md:pt-[236px] pb-16 md:pb-24">
+    <section id="home" aria-labelledby="hero-title" className="pt-[148px] md:pt-[182px] pb-14 md:pb-16">
       <div className="max-w-page mx-auto px-5 md:px-8">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-16 lg:gap-14 items-center">
           <div>
-            <p className="text-[16px] text-muted">AI Engineer</p>
+            <p className="text-[18px] md:text-[20px] font-semibold">AI Engineer, 5+ years of experience</p>
             <h1 id="hero-title" className="mt-3 font-disp font-normal text-[clamp(42px,6.3vw,84px)] leading-[1.02] tracking-[-0.032em]">
               <span className="relative inline-block">
                 I build AI that reads
@@ -31,12 +29,12 @@ export default function Hero() {
               </span>
             </h1>
             <p className="mt-9 font-serif text-[21px] md:text-[23px] leading-[1.5] text-ink/85 max-w-[36em]">
-              Code, contracts, policies, a day’s plans. I’m Vamshi, and for 5+ years I’ve built AI agents, full-stack apps, and the data pipelines underneath them.
+              I’m Vamshi. I build AI agents, full-stack apps, and the data pipelines underneath them, mostly in Python, FastAPI, React, AWS, and Azure.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button href="#work" variant="grad">See my work</Button>
               <Button href="#research">Read my paper</Button>
-              <Button href={`mailto:${PROFILE.email}`}>Email me</Button>
+              <Button href={PROFILE.linkedin} icon="linkedin">LinkedIn</Button>
             </div>
           </div>
           <div className="relative w-[250px] md:w-[310px] mx-auto">
@@ -51,14 +49,6 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-20 md:mt-28 border-t border-ink/15 pt-6 md:flex gap-10">
-          <h2 className="text-[16px] font-semibold shrink-0 md:w-[190px] md:pt-2">Running right now</h2>
-          <ul className="mt-3 md:mt-0 flex flex-wrap gap-x-8 gap-y-1">
-            {live.map((p) => (
-              <li key={p.id}><a href={p.live.href} target="_blank" rel="noopener noreferrer" className="textlink !font-serif !font-normal !text-[21px]">{p.title}<span className="sr-only"> (opens the live app in a new tab)</span></a></li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   )

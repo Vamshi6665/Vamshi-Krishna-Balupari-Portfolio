@@ -1,6 +1,7 @@
 import Nav from './Nav'
 import Ink from './Ink'
 import Hero from './Hero'
+import Summary from './Summary'
 import Work from './Work'
 import Research from './Research'
 import Experience from './Experience'
@@ -13,9 +14,10 @@ export default function Site() {
       <Nav />
       <main className="relative">
         <Hero />
+        <Summary />
         <Work />
-        <Research />
         <Experience />
+        <Research />
         <About />
         <Contact />
       </main>

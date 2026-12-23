@@ -1,4 +1,5 @@
 // Work experience and the projects delivered in each role. Follows the current resume.
+// PACE is held back from this version until its details are confirmed.
 // Every project uses the same shape: client, title, line, points (3), stack.
 
 export const ROLES = [
@@ -7,13 +8,9 @@ export const ROLES = [
     mark: 'CA',
     legal: 'Client: Boston Scientific',
     role: 'Software Developer',
-    front: 'Full-stack and AI development on a pricing and contract platform for Boston Scientific.',
+    front: 'Client work for Boston Scientific.',
     dates: 'Jan 2026 – Present',
-    points: [
-      'Lead development of PACE, an AI-powered contract intelligence platform for pricing, compliance, and reconciliation.',
-      'Python and FastAPI microservices, Angular 14 dashboards, and GraphQL APIs.',
-      'OpenAI-powered workflows that extract contract metadata from PDFs and check compliance.',
-    ],
+    points: [],
   },
   {
     org: 'Northwest Missouri State University',
@@ -32,6 +29,11 @@ export const ROLES = [
     org: 'DXC Technology',
     mark: 'DX',
     role: 'Analyst',
+    results: [
+      { value: '90%', label: 'fewer recurring reporting errors (VFS Global)' },
+      { value: '40+', label: 'regional databases brought into one standard (VFS Global)' },
+      { value: '$100K', label: 'estimated savings from a portal initiative (SAP)' },
+    ],
     front: 'Full-stack, Gen AI, and data projects for PNC Bank, AT&T, SAP, and VFS Global.',
     dates: 'Jul 2021 – Dec 2024',
     place: 'Hyderabad, India',
@@ -45,18 +47,6 @@ export const ROLES = [
 ]
 
 export const ROLE_PROJECTS = [
-  {
-    client: 'Boston Scientific',
-    via: 'CloudAspirers',
-    title: 'PACE: Pricing and Contract Execution Platform',
-    line: 'A contract intelligence platform covering pricing, compliance, and reconciliation from end to end.',
-    points: [
-      'FastAPI microservices and Angular 14 dashboards with RxJS, plus GraphQL APIs for contract status and pricing deviations.',
-      'OpenAI workflows and an impact-tracking engine extract PDF metadata, validate compliance, and calculate revenue exposure.',
-      'OIDC sign-in, Azure Key Vault, PyTest, and Terraform-driven CI/CD.',
-    ],
-    stack: ['Python', 'FastAPI', 'Angular 14', 'GraphQL', 'PostgreSQL', 'Azure Cosmos DB', 'OpenAI', 'Terraform'],
-  },
   {
     client: 'Research',
     via: 'Northwest Missouri State University',

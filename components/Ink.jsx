@@ -76,7 +76,7 @@ export default function Ink() {
       lands.forEach((l) => { if (l.kind === 'stroke') l.el.classList.remove('drawn') })
       if (!intro) lands.forEach((l) => l.kind === 'stroke' && l.el.classList.add('drawn'))
       drops.forEach((d, i) => {
-        Object.assign(d, { x: left + (wide ? 34 : 22) + i * (wide ? 92 : 58), y: -60 - i * 90, vx: 0, vy: 500, r: wide ? 30 : 17, land: null, inside: false, since: 0 })
+        Object.assign(d, { x: left + (wide ? 34 : 22) + i * (wide ? 92 : 58), y: -60 - i * 90, vx: 0, vy: 500, r: wide ? 25 : 16, land: null, inside: false, since: 0 })
       })
     }
 
@@ -97,7 +97,7 @@ export default function Ink() {
       if (intro > 0) {
         // Fall and bounce just above the headline.
         intro -= dt
-        const floor = wide ? 176 : 128
+        const floor = wide ? 126 : 104
         for (const d of drops) {
           d.vy += 3600 * dt; d.y += d.vy * dt
           if (d.y > floor && d.vy > 0) { d.y = floor; d.vy *= -0.55 }
