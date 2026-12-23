@@ -35,7 +35,7 @@ export const PROJECTS = [
       ],
       overview: [
         'A real repository is far bigger than any model’s context window, and understanding an unfamiliar one is slow. CodeRepoReader answers questions about a codebase by sending the model only the code that matters.',
-        'It started as the agent behind our co-authored paper comparing the **OpenAI** and **GitHub Copilot** SDKs. I rebuilt it as a production chat app with a React front end and a serverless Python API.',
+        'It started as the agent behind our published paper comparing the **OpenAI** and **GitHub Copilot** SDKs. I rebuilt it as a production chat app with a React front end and a serverless Python API.',
       ],
       workflow: [
         { step: 'Resolve', text: 'A GitHub link becomes an exact commit SHA, so every answer is tied to a fixed version of the code.' },
@@ -52,8 +52,8 @@ export const PROJECTS = [
         { src: '/images/coderepo/analyzed.webp', w: 1440, h: 900, caption: 'A repository after analysis: suggested questions, languages, stack, and entry points.' },
         { src: '/images/coderepo/home.webp', w: 1440, h: 900, caption: 'Start screen: paste a GitHub link or drop a ZIP.' },
       ],
-      paper: 'CodeRepoReader AI: A Comparative Study of Multi-Model SDKs for Conversational Codebase Analysis Agent — with S. S. Kanneganti, C. R. Chilipi Reddy and V. Setty, advised by Dr. Ajay Bandi. Under revision.',
-      outcome: 'A live agent anyone can try on a public repository, and the research build behind a co-authored paper.',
+      paper: 'CodeRepoReader AI: a conversational codebase analysis agent. A. Bandi, V. K. Balupari, S. S. Kanneganti, V. Setty, C. R. Chilipi Reddy. Academia AI and Applications, Vol 2, Issue 4, November 2026.',
+      outcome: 'A live agent anyone can try on a public repository, and the research build behind a published paper.',
       extraLinks: [{ label: 'Original research build', href: 'https://github.com/ViswasS/DeepSynth' }],
     },
   },
@@ -363,7 +363,7 @@ export const CLIENTS = [
     id: 'tifa',
     name: 'Tifa Chocolate & Gelato',
     via: 'Data Associate',
-    years: '2026 – now',
+    years: '2026',
     what: 'Inventory analytics, inventory app, and website',
     summary: 'A serverless AWS pipeline behind the shop’s inventory analysis dashboards, plus the **inventory system** and **website** in the projects above.',
     flow: ['S3 extracts', 'Glue ETL', 'Parquet', 'Athena', 'QuickSight'],
@@ -381,12 +381,12 @@ export const ABOUT = {
   intro:
     'I design, build, and ship software end to end: agents that read codebases, apps a business runs on every day, and the data pipelines underneath them.',
   bio: [
-    'I’m Vamshi, an AI engineer. I spent four years at **DXC Technology** building data platforms for **AT&T** and **VFS Global**, then earned an **M.S. in Applied Computer Science** with a 4.0 GPA at Northwest Missouri State, where I did explainable-AI research and co-authored a paper on LLM agents.',
+    'I’m Vamshi, an AI engineer with **5+ years of experience**. At **DXC Technology** I built software and data platforms for clients including **AT&T** and **VFS Global**, then earned an **M.S. in Applied Computer Science** with a 4.0 GPA at Northwest Missouri State, where I did explainable-AI research and co-authored a published paper on an LLM codebase agent.',
     'Now I build AI agents and full-stack products from the first spec to the deploy: a codebase-reading agent, a planner that writes you a newspaper, and the inventory system and website a Walnut Creek gelato shop runs on. I work with Claude and other LLMs as engineering tools, with tests deciding what ships.',
   ],
   tools: ['VS Code', 'Cursor', 'Claude Code', 'GitHub Copilot', 'Git', 'GitHub Actions', 'Docker', 'Postman', 'Jupyter', 'Android Studio', 'dbt', 'Power BI Desktop', 'Supabase', 'Vercel', 'Render', 'AWS', 'Azure'],
   stats: [
-    { value: '4+', label: 'years in industry' },
+    { value: '5+', label: 'years of experience' },
     { value: '6', label: 'apps live right now' },
     { value: '4.0', label: 'M.S. GPA' },
     { value: '4', label: 'cloud certifications' },

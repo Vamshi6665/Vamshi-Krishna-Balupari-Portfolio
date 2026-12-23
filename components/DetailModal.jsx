@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import { BrowserFrame, Button, Icon, PhoneFrame, Rich } from './ui'
 import { CASE_STUDIES } from '../data/content'
+import { PAPER } from '../data/research'
 
 export function resolveDetail(item) {
   const cs = CASE_STUDIES.find((c) => c.id === item.caseId) || {}
@@ -248,10 +249,16 @@ export default function DetailModal({ item, onClose }) {
             <Block title="Where it stands">
               {d.outcome && <p className="text-[16px] text-ink/85 leading-relaxed max-w-[70ch]">{d.outcome}</p>}
               {d.paper && (
-                <p className="mt-4 flex gap-2.5 text-[14.5px] text-muted leading-relaxed max-w-[75ch]">
-                  <Icon name="doc" className="w-4 h-4 mt-1 shrink-0 text-accent" />
-                  <span>Paper: {d.paper}</span>
-                </p>
+                <>
+                  <p className="mt-4 flex gap-2.5 text-[14.5px] text-muted leading-relaxed max-w-[75ch]">
+                    <Icon name="doc" className="w-4 h-4 mt-1 shrink-0 text-accent" />
+                    <span>Paper: {d.paper}</span>
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Button href={PAPER.href} size="sm" icon="doc" iconRight="external">Read the paper</Button>
+                    <Button href={PAPER.pdf} size="sm" icon="download" download={PAPER.pdfName}>Download PDF</Button>
+                  </div>
+                </>
               )}
             </Block>
           )}

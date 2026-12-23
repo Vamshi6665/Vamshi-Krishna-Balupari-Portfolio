@@ -37,7 +37,7 @@ export default function Clients() {
           id="clients-title"
           ghost="CLIENTS"
           title="Clients I’ve built for"
-          sub="Enterprise work at DXC Technology and my current company. The code belongs to the clients, so each case study shows the architecture, my part, and the results."
+          sub="Enterprise work at DXC Technology, plus the analytics I built for Tifa. The code belongs to the clients, so each case study shows the architecture, my part, and the results."
         />
         <ul className="space-y-5">
           {CLIENTS.map((c) => {

@@ -81,7 +81,7 @@ function EducationTab() {
         </p>
         <ul className="mt-6 space-y-2 text-[15px] text-ink/85">
           <li>Research Assistant: explainable AI with SHAP and Anchor</li>
-          <li>Co-authored a paper comparing LLM SDKs for a codebase agent</li>
+          <li>Co-authored a published paper on a conversational codebase agent</li>
           <li>Graduate Directed Project: EdgeCare Triage, an on-device healthcare AI app</li>
         </ul>
       </article>

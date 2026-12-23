@@ -25,7 +25,7 @@ export const LENSES = [
 export const HERO = {
   all: {
     title: 'Data pipelines, dashboards, and AI tools, built end to end.',
-    body: '4+ years engineering data for AT&T and VFS Global at DXC Technology, an M.S. in Applied Computer Science with a 4.0 GPA, and production systems for a retail business today.',
+    body: '5+ years of experience, including AT&T and VFS Global at DXC Technology, an M.S. in Applied Computer Science with a 4.0 GPA, and production systems for a retail business today.',
     proof: [
       { value: '5M+', label: 'records consolidated from 40+ regional sources', from: 'VFS Global: Azure Data Factory and Databricks into Snowflake', href: '#case-vfs' },
       { value: '90%+', label: 'fewer recurring reporting errors', from: 'VFS Global: automated validation and reconciliation', href: '#case-vfs' },
@@ -479,8 +479,7 @@ export const CASE_STUDIES = [
     links: [
       { label: 'View GitHub Repository', href: 'https://github.com/Vamshi6665/Codereporeader', primary: true },
       { label: 'Original research build', href: 'https://github.com/ViswasS/DeepSynth' },
-      // Add the paper here once it is published, for example:
-      // { label: 'Read the paper (PDF)', href: '/papers/coderepo-reader.pdf' },
+      { label: 'Read the paper (PDF)', href: '/papers/CodeRepoReader-AI-Bandi-et-al-2026.pdf' },
     ],
     metrics: [
       { value: '2', label: 'SDKs benchmarked' },
@@ -496,7 +495,7 @@ export const CASE_STUDIES = [
       { tool: 'LLM answer', note: 'OpenAI SDK, any compatible provider' },
     ],
     genai: [
-      'Paper: "CodeRepoReader AI: A Comparative Study of Multi-Model SDKs for Conversational Codebase Analysis Agent", with S. S. Kanneganti, C. R. Chilipi Reddy, and V. Setty, advised by Dr. Ajay Bandi. Under revision.',
+      'Paper: CodeRepoReader AI: a conversational codebase analysis agent. A. Bandi, V. K. Balupari, S. S. Kanneganti, V. Setty, C. R. Chilipi Reddy. Academia AI and Applications, Vol 2, Issue 4, November 2026.',
       'Agent one: GitHub Copilot SDK with event-driven streaming sessions, model auto-detection, and gh sign-in.',
       'Agent two: OpenAI-style app on GitHub Models comparing GPT-4o, GPT-4o Mini, and Llama 3.1 70B.',
       'Grounding: static analysis distills the repository so the model reasons over real structure, not raw code.',
@@ -516,7 +515,7 @@ export const CASE_STUDIES = [
       { title: 'Stateless for serverless', why: 'The analysis travels with each question instead of living in server memory.', tradeoff: 'Larger requests, but nothing lost on a cold start.' },
       { title: 'Tarball over git clone', why: 'Serverless functions have no git binary.', tradeoff: 'Unauthenticated downloads are rate limited.' },
     ],
-    outcome: 'A co-authored paper under revision and a deployable agent that answers architecture questions about any public repository.',
+    outcome: 'A published paper and a deployable agent that answers architecture questions about any public repository.',
   },
   {
     id: 'tifa-website',
