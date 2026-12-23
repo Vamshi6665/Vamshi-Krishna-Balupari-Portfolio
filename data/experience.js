@@ -1,5 +1,4 @@
 // Work experience and the projects delivered in each role. Follows the current resume.
-// PACE is held back from this version until its details are confirmed.
 // Every project uses the same shape: client, title, line, points (3), stack.
 
 export const ROLES = [
@@ -7,7 +6,7 @@ export const ROLES = [
     org: 'Boston Scientific',
     mark: 'BS',
     role: 'Software Developer',
-    front: 'Contract role.',
+    front: 'Contract role on PACE, a pricing and contract platform.',
     dates: 'Jan 2026 – Present',
     points: [],
   },
@@ -46,6 +45,18 @@ export const ROLES = [
 ]
 
 export const ROLE_PROJECTS = [
+  {
+    client: 'Pricing and contracts',
+    via: 'Boston Scientific',
+    title: 'PACE: Pricing and Contract Execution Platform',
+    line: 'A contract intelligence platform covering pricing, compliance, and reconciliation from end to end.',
+    points: [
+      'FastAPI microservices and Angular 14 dashboards with RxJS, plus GraphQL APIs for contract status and pricing deviations.',
+      'OpenAI workflows and an impact-tracking engine extract PDF metadata, validate compliance, and calculate revenue exposure.',
+      'OIDC sign-in, Azure Key Vault, PyTest, and Terraform-driven CI/CD.',
+    ],
+    stack: ['Python', 'FastAPI', 'Angular 14', 'GraphQL', 'PostgreSQL', 'Azure Cosmos DB', 'OpenAI', 'Terraform'],
+  },
   {
     client: 'Research',
     via: 'Northwest Missouri State University',

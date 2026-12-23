@@ -197,6 +197,37 @@ export const PROJECTS = [
     },
   },
   {
+    id: 'clinical-ai',
+    title: 'Clinical AI: PDF Extraction Platform',
+    line: 'Upload a clinical PDF and get checked, structured data back: diagnoses, medications, labs, and more. A personal build on made-up documents.',
+    tags: ['ai', 'web'],
+    year: '2026',
+    role: 'Personal project',
+    stack: ['Python', 'FastAPI', 'React', 'Chakra UI', 'Amazon SageMaker', 'Docker', 'AWS EC2'],
+    cover: { art: 'clinical' },
+    github: `${GH}/AI-Project`,
+    live: null,
+    detail: {
+      hook: 'A full-stack app that turns a clinical PDF into validated JSON and shows it as cards and tables. It uses synthetic test documents only, with no real patient data.',
+      metrics: [
+        { value: '8', label: 'kinds of clinical detail extracted' },
+        { value: '4', label: 'model options, switched by one setting' },
+        { value: '15', label: 'backend tests' },
+        { value: '0', label: 'real patient records used' },
+      ],
+      overview: [
+        'Clinical details are often locked inside PDFs that software can’t search or check. I built this project to work through the whole problem: reading the file, asking a model for structured data, and refusing anything that doesn’t fit the expected shape.',
+      ],
+      workflow: [
+        { step: 'Upload', text: 'A signed-in user uploads a PDF in the React app.' },
+        { step: 'Read', text: 'FastAPI extracts the text with PyMuPDF.' },
+        { step: 'Extract', text: 'The model returns JSON that must match a set schema. If it doesn’t parse, the app asks for a repair.' },
+        { step: 'Show', text: 'Patient, encounter, diagnoses, medications, labs, vitals, allergies, and follow-up appear as cards and tables.' },
+      ],
+      outcome: 'Runs locally in a no-key demo mode or with Docker. The repository includes the AWS deployment scripts.',
+    },
+  },
+  {
     id: 'ai-governance',
     title: 'AI Governance Gateway',
     line: 'A proxy that swaps names and account numbers for tags before a prompt reaches an AI provider, then restores them in the answer.',

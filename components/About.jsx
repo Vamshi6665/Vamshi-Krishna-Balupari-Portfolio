@@ -1,6 +1,6 @@
-// About, opened by a drawing of what I enjoy: cricket, data, robots, bikes, travel, and chai.
+// About, opened by a drawing of the flight from Hyderabad to Missouri.
 import { Rich } from './ui'
-import Scene from './Scene'
+import FlightScene from './FlightScene'
 import { ABOUT, SKILL_GROUPS } from '../data/projects'
 import { CREDENTIALS } from '../data/content'
 
@@ -8,7 +8,7 @@ export default function About() {
   const d = CREDENTIALS.degree
   return (
     <section id="about" aria-labelledby="about-title">
-      <Scene />
+      <FlightScene />
       <div className="bg-haze pt-10 pb-20 md:pb-28">
         <div className="max-w-page mx-auto px-5 md:px-8">
           <div className="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-14 lg:gap-20">
