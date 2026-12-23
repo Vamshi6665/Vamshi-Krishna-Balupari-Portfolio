@@ -38,7 +38,7 @@ export default function Hero() {
             </div>
           </div>
           <div className="relative w-[250px] md:w-[310px] mx-auto">
-            <img src="/images/vamshi-portrait.webp" width="800" height="800" alt="Vamshi Krishna Balupari" className="w-full aspect-square rounded-full object-cover" />
+            <img src="/images/vamshi-portrait-indigo.webp" width="800" height="800" alt="Vamshi Krishna Balupari" className="w-full aspect-square rounded-full object-cover" />
             <Stroke ink="orange" viewBox="0 0 200 200" start={[0.86, 0.1]} className="-inset-[8%] w-[116%] h-[116%]">
               <path pathLength="1" strokeWidth="5.5" d="M172 34 C 140 2, 72 -2, 34 38 C -4 78, 2 150, 54 182 C 106 212, 184 182, 194 116 C 200 70, 170 26, 118 12" style={{ '--t': '.95s' }} />
               <path pathLength="1" strokeWidth="3" d="M118 12 C 84 4, 46 14, 22 48" style={{ '--t': '.35s', '--w': '.86s' }} />
