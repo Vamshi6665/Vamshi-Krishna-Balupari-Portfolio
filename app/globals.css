@@ -51,30 +51,16 @@ summary::-webkit-details-marker { display: none; }
 details .plus { transition: transform .25s; }
 details[open] .plus { transform: rotate(45deg); }
 
-/* Flight scene: one trip every 5.5s, with the white trail drawn at the plane's pace. */
-.scene { background: linear-gradient(#BFD0FF, #FFE3C7 62%, #FFF3E2); }
-.flight { offset-path: path('M372 186 C 540 30, 880 24, 1066 128'); offset-rotate: auto; animation: flight 5.5s ease-in-out infinite; }
-@keyframes flight { 0% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 84% { offset-distance: 100%; opacity: 1; } 90%, 100% { offset-distance: 100%; opacity: 0; } }
-.trail { stroke-dasharray: 1; animation: trail 5.5s ease-in-out infinite; }
-@keyframes trail { 0% { stroke-dashoffset: 1; opacity: .9; } 84% { stroke-dashoffset: 0; opacity: .9; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-.route-narrow { display: none; }
+.birds { animation: glide 9s ease-in-out infinite alternate; }
+@keyframes glide { from { transform: translate(-30px, 8px); } to { transform: translate(60px, -10px); } }
+.plane { offset-path: path('M330 150 C 520 20, 860 10, 1090 120'); offset-rotate: auto; animation: fly 9s linear infinite; }
+@keyframes fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
 /* Bring the two cities together when the drawing is cropped at the sides. */
-@media (max-width: 1240px) {
-  .hyd { transform: translateX(232px); } .mo { transform: translateX(-196px); }
-  .route-wide { display: none; } .route-narrow { display: inline; }
-  .flight { offset-path: path('M585 186 C 650 80, 800 76, 868 132'); }
-}
-.cloud { animation: cloud 7s ease-in-out infinite alternate; } .cloud.slow { animation-duration: 11s; animation-direction: alternate-reverse; }
-@keyframes cloud { from { transform: translateX(-45px); } to { transform: translateX(65px); } }
-.flag path, .flag circle { transform-box: view-box; } .flag { animation: flag 1.1s ease-in-out infinite alternate; }
-@keyframes flag { from { transform: translate(2px, 0) skewY(-5deg); } to { transform: translate(2px, 0) skewY(6deg); } }
-.bell { transform-box: fill-box; transform-origin: top center; animation: bell .9s ease-in-out infinite alternate; }
-@keyframes bell { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
-.lamp { animation: lamp 1.6s ease-in-out infinite alternate; }
-@keyframes lamp { from { opacity: .55; } to { opacity: 1; } }
+@media (max-width: 1240px) { .hyd { transform: translateX(232px); } .mo { transform: translateX(-196px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .flight { offset-distance: 55%; } .trail { opacity: 0; }
+  .plane { offset-distance: 55%; }
 }
