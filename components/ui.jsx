@@ -57,11 +57,11 @@ export function Icon({ name, className = 'w-4 h-4' }) {
 export function Button({ href, onClick, children, variant = 'glass', icon, iconRight, className = '', size = 'md', disabled, title, ...rest }) {
   const sizes = { sm: 'h-9 px-3.5 text-[13.5px] gap-1.5', md: 'h-11 px-5 text-[15px] gap-2' }
   const looks = {
-    grad: 'grad-bg font-semibold shadow-[0_10px_30px_-12px_rgb(var(--g1)/.8)] hover:brightness-110',
-    glass: 'glass text-ink hover:bg-tint/[0.08] hover:border-tint/20',
+    grad: 'grad-bg font-semibold hover:bg-ink',
+    glass: 'bg-deep border border-ink/25 text-ink font-semibold hover:border-ink',
     ghost: 'text-muted hover:text-ink',
   }
-  const cls = `inline-flex items-center justify-center rounded-full transition ${sizes[size]} ${looks[variant]} ${disabled ? 'opacity-45 pointer-events-none' : ''} ${className}`
+  const cls = `inline-flex items-center justify-center rounded-md transition-colors ${sizes[size]} ${looks[variant]} ${disabled ? 'opacity-45 pointer-events-none' : ''} ${className}`
   const inner = (
     <>
       {icon && <Icon name={icon} className={size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4'} />}
@@ -84,24 +84,10 @@ export function Button({ href, onClick, children, variant = 'glass', icon, iconR
   )
 }
 
-// Section title after the reference portfolio: a giant outlined word, a short gradient rule, the real heading, one line of context.
-export function SectionTitle({ ghost, title, sub, id }) {
-  return (
-    <header className="relative text-center mb-12 md:mb-16 overflow-x-clip">
-      <div aria-hidden="true" className="ghost absolute left-1/2 -translate-x-1/2 top-0">{ghost}</div>
-      <div className="relative pt-[clamp(22px,4.2vw,62px)]">
-        <span aria-hidden="true" className="block mx-auto mb-5 h-10 w-px bg-gradient-to-b from-transparent via-g1 to-g2" />
-        <h2 id={id} className="font-disp font-semibold text-[28px] md:text-[38px] leading-tight tracking-[-0.02em]">{title}</h2>
-        {sub && <p className="mt-3 text-muted text-[15.5px] max-w-[52ch] mx-auto">{sub}</p>}
-      </div>
-    </header>
-  )
-}
-
 // Browser chrome around a screenshot.
 export function BrowserFrame({ label, children, className = '' }) {
   return (
-    <div className={`rounded-xl overflow-hidden border border-tint/10 bg-deep shadow-[0_30px_60px_-30px_rgb(0_0_0/.8)] ${className}`}>
+    <div className={`rounded-xl overflow-hidden border border-tint/10 bg-deep shadow-[0_24px_50px_-28px_rgb(27_26_46/.6)] ${className}`}>
       <div className="flex items-center gap-2 h-7 px-3 bg-tint/[0.04] border-b border-tint/[0.06]">
         <span className="flex gap-1.5" aria-hidden="true">
           <i className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
@@ -117,7 +103,7 @@ export function BrowserFrame({ label, children, className = '' }) {
 
 export function PhoneFrame({ children, className = '' }) {
   return (
-    <div className={`rounded-[26px] p-[6px] bg-[#0d0c12] border border-tint/10 shadow-[0_30px_60px_-30px_rgb(0_0_0/.8)] ${className}`}>
+    <div className={`rounded-[26px] p-[6px] bg-[#0d0c12] border border-tint/10 shadow-[0_24px_50px_-28px_rgb(27_26_46/.6)] ${className}`}>
       <div className="rounded-[20px] overflow-hidden">{children}</div>
     </div>
   )

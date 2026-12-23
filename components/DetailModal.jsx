@@ -35,8 +35,8 @@ export function resolveDetail(item) {
 export function LiveButton({ live, size = 'md' }) {
   if (!live) return null
   return (
-    <Button href={live.href} variant="grad" size={size} icon={live.host === 'Vercel' ? 'vercel' : 'globe'} iconRight="external">
-      {live.host === 'Vercel' ? 'Live on Vercel' : 'Live demo'}
+    <Button href={live.href} variant="grad" size={size} iconRight="external">
+      {'Open live app'}
     </Button>
   )
 }
@@ -47,7 +47,7 @@ function Gallery({ shots, label, note }) {
   const s = shots[i]
   return (
     <div>
-      <div className="rounded-2xl bg-shade/25 border border-tint/[0.06] p-3 md:p-5 grid place-items-center min-h-[240px]">
+      <div className="rounded-md bg-shade/25 border border-tint/[0.06] p-3 md:p-5 grid place-items-center min-h-[240px]">
         {s.mobile ? (
           <PhoneFrame className="w-[min(260px,62vw)]">
             <img src={s.src} width={s.w} height={s.h} alt={s.caption} className="block w-full h-auto" />
@@ -84,7 +84,7 @@ function Gallery({ shots, label, note }) {
 function Block({ title, children }) {
   return (
     <section className="mt-10">
-      <h3 className="font-disp font-semibold text-[18px] md:text-[20px] mb-4">{title}</h3>
+      <h3 className="font-disp text-[24px] md:text-[27px] mb-4">{title}</h3>
       {children}
     </section>
   )
@@ -118,13 +118,13 @@ export default function DetailModal({ item, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <div className="fixed inset-0 bg-[rgb(var(--bg)/.82)] backdrop-blur-md" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-ink/60" onClick={onClose} aria-hidden="true" />
       <motion.article
         initial={{ opacity: 0, y: 28, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16 }}
         transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-        className="relative mx-auto my-6 md:my-12 w-[min(1060px,calc(100%-24px))] rounded-[28px] bg-deep/95 border border-tint/10 shadow-[0_60px_120px_-40px_rgb(0_0_0/.9)]"
+        className="relative mx-auto my-6 md:my-12 w-[min(1060px,calc(100%-24px))] rounded-lg bg-deep shadow-[0_50px_100px_-40px_rgb(27_26_46/.7)]"
       >
         <div className="sticky top-0 z-10 flex justify-end p-3 md:p-4">
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Close details" className="grid place-items-center w-10 h-10 rounded-full glass hover:bg-tint/10">
@@ -137,7 +137,7 @@ export default function DetailModal({ item, onClose }) {
             {item.status && <span className="px-2.5 py-1 rounded-full bg-g3/15 text-ink">{item.status}</span>}
             {d.role && <span>{d.role}</span>}
           </div>
-          <h2 id="detail-title" className="mt-4 font-disp font-semibold text-[30px] md:text-[44px] leading-[1.05] tracking-[-0.025em] max-w-[22ch]">{item.title}</h2>
+          <h2 id="detail-title" className="mt-4 font-disp font-normal text-[34px] md:text-[52px] leading-[1.05] tracking-[-0.025em] max-w-[22ch]">{item.title}</h2>
           {d.hook && <p className="mt-4 text-[17px] md:text-[18px] text-ink/85 leading-relaxed max-w-[70ch]"><Rich text={d.hook} /></p>}
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -151,7 +151,7 @@ export default function DetailModal({ item, onClose }) {
           {d.metrics.length > 0 && (
             <dl className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
               {d.metrics.map((m) => (
-                <div key={m.label} className="glass rounded-2xl p-4">
+                <div key={m.label} className="glass rounded-md p-4">
                   <dt className="sr-only">{m.label}</dt>
                   <dd className="font-disp font-semibold text-[24px] md:text-[28px] leading-none grad-text inline-block">{m.value}</dd>
                   <dd className="mt-2 text-[13px] text-muted leading-snug">{m.label}</dd>
@@ -185,7 +185,7 @@ export default function DetailModal({ item, onClose }) {
             <Block title="Data flow">
               <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {d.pipeline.map((p, k) => (
-                  <li key={p.tool} className="relative glass rounded-2xl p-4 pl-12">
+                  <li key={p.tool} className="relative glass rounded-md p-4 pl-12">
                     <span className="absolute left-4 top-4 grid place-items-center w-6 h-6 rounded-full grad-bg text-[12px] font-semibold">{k + 1}</span>
                     <p className="font-semibold text-[15px]">{p.tool}</p>
                     <p className="text-[13.5px] text-muted mt-0.5">{p.note}</p>
@@ -199,7 +199,7 @@ export default function DetailModal({ item, onClose }) {
             <Block title="How it works">
               <ol className="grid md:grid-cols-2 gap-3">
                 {d.workflow.map((w, k) => (
-                  <li key={w.step} className="glass rounded-2xl p-5">
+                  <li key={w.step} className="glass rounded-md p-5">
                     <p className="text-[13px] text-accent">Step {k + 1}</p>
                     <p className="mt-1 font-semibold text-[16px]">{w.step}</p>
                     <p className="mt-1.5 text-[14.5px] text-ink/80 leading-relaxed"><Rich text={w.text} /></p>
@@ -211,7 +211,7 @@ export default function DetailModal({ item, onClose }) {
 
           {d.studies && (
             <Block title="The five studies">
-              <ul className="divide-y divide-tint/[0.07] rounded-2xl glass">
+              <ul className="divide-y divide-tint/[0.07] rounded-md glass">
                 {d.studies.map((s) => (
                   <li key={s.name} className="p-4 md:px-5 grid md:grid-cols-[1.1fr_1.2fr_1fr] gap-1 md:gap-5">
                     <p className="font-semibold text-[15px]">{s.name}</p>
@@ -235,7 +235,7 @@ export default function DetailModal({ item, onClose }) {
             <Block title="Key decisions">
               <ul className="grid md:grid-cols-3 gap-3">
                 {d.decisions.map((x) => (
-                  <li key={x.title} className="rounded-2xl p-5 bg-tint/[0.035] border border-tint/[0.07]">
+                  <li key={x.title} className="rounded-md p-5 bg-haze/50">
                     <p className="font-semibold text-[15.5px]">{x.title}</p>
                     <p className="mt-2 text-[14px] text-ink/80 leading-relaxed">{x.why}</p>
                     <p className="mt-3 text-[13px] text-muted leading-relaxed"><span className="text-ink/70">Trade-off:</span> {x.tradeoff}</p>

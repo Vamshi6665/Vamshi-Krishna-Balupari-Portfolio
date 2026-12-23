@@ -1,8 +1,8 @@
 'use client'
-// Published paper (read online or download the PDF) and the explainable-AI studies.
 import { useCallback, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { Button, Rich, SectionTitle } from './ui'
+import { Button, Rich } from './ui'
+import { Blob } from './Ink'
 import DetailModal from './DetailModal'
 import { PAPER } from '../data/research'
 import { PROJECTS } from '../data/projects'
@@ -12,42 +12,34 @@ export default function Research() {
   const close = useCallback(() => setOpen(null), [])
   const xai = PROJECTS.find((p) => p.id === 'xai')
   return (
-    <section id="research" className="relative z-10 py-20 md:py-24" aria-labelledby="research-title">
-      <div className="max-w-page mx-auto px-5 md:px-8">
-        <SectionTitle id="research-title" ghost="RESEARCH" title="Research and publication" sub="The paper is open access: read it online or download the PDF." />
-        <article className="glass grad-border rounded-[28px] p-6 md:p-9 grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-center">
-          <div>
-            <p className="text-[13.5px] text-muted">{PAPER.journal}, {PAPER.issue}. Published {PAPER.date}</p>
-            <h3 className="mt-3 font-disp font-bold text-[25px] md:text-[32px] leading-[1.12] tracking-[-0.02em]">{PAPER.title}</h3>
-            <p className="mt-4 text-[14.5px] text-muted leading-relaxed"><Rich text={PAPER.authors.join(', ')} /></p>
-            <p className="mt-4 text-[15.5px] text-ink/80 leading-relaxed max-w-[64ch]">{PAPER.summary} {PAPER.part}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              <Button href={PAPER.href} variant="grad" icon="doc" iconRight="external">Read the paper</Button>
-              <Button href={PAPER.pdf} icon="download" download={PAPER.pdfName}>Download PDF</Button>
-            </div>
-            <p className="mt-4 text-[13px] text-muted break-words">DOI: {PAPER.doi}</p>
+    <section id="research" aria-labelledby="research-title" className="bg-mint py-20 md:py-28">
+      <div className="max-w-page mx-auto px-5 md:px-8 grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-14 lg:gap-20 items-center">
+        <div>
+          <p className="text-[15.5px]">{PAPER.journal}, {PAPER.issue}, {PAPER.date}</p>
+          <h2 id="research-title" className="mt-4 font-disp text-[36px] md:text-[54px] leading-[1.05] tracking-[-0.028em]">{PAPER.title.replace('Reader AI', 'Reader\u00a0AI')}</h2>
+          <p className="mt-5 text-[15.5px] leading-relaxed text-ink/80"><Rich text={PAPER.authors.join(', ')} /></p>
+          <p className="mt-6 font-serif text-[20px] leading-[1.55] max-w-[36em]">{PAPER.summary} {PAPER.part}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={PAPER.href} variant="grad" iconRight="external">Read the paper</Button>
+            <Button href={PAPER.pdf} icon="download" download={PAPER.pdfName}>Download PDF</Button>
           </div>
-          <dl className="grid grid-cols-2 gap-3">
-            {PAPER.facts.map((f) => (
-              <div key={f.label} className="rounded-2xl bg-shade/20 border border-tint/[0.06] p-4 md:p-5">
-                <dt className="sr-only">{f.label}</dt>
-                <dd className="font-disp font-semibold text-[28px] md:text-[34px] leading-none grad-text inline-block">{f.value}</dd>
-                <dd className="mt-2 text-[13px] text-muted leading-snug">{f.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </article>
-        <article className="mt-5 glass grad-border rounded-[28px] p-6 md:px-9 md:py-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div>
-            <p className="text-[13.5px] text-muted">{xai.role}</p>
-            <h3 className="mt-1.5 font-disp font-semibold text-[20px] tracking-[-0.01em]">{xai.title}</h3>
-            <p className="mt-2 text-[15px] text-ink/80 leading-relaxed max-w-[64ch]">{xai.line}</p>
+          <p className="mt-4 text-[14.5px] text-ink/75">Open access. DOI {PAPER.doi}</p>
+        </div>
+        <div data-splash className="relative px-[14%] py-10">
+          <Blob ink="teal" seed={9} className="inset-0 w-full h-full" />
+          <a href={PAPER.pdf} target="_blank" rel="noopener noreferrer" aria-label="Open the paper PDF" className="relative block rotate-[3deg] hover:rotate-0 transition-transform duration-300">
+            <img src="/images/paper-page.webp" alt="First page of the published paper" loading="lazy" className="w-full bg-deep shadow-[0_26px_50px_-20px_rgb(27_26_46/.55)]" />
+          </a>
+        </div>
+      </div>
+      <div className="max-w-page mx-auto px-5 md:px-8 mt-16">
+        <div className="border-t border-ink/20 pt-7 md:flex items-baseline justify-between gap-10">
+          <p className="font-serif text-[20px] leading-[1.5] max-w-[38em]"><strong className="font-semibold">{xai.title}.</strong> {xai.line}</p>
+          <div className="mt-3 md:mt-0 flex gap-6 shrink-0">
+            <button type="button" className="textlink" onClick={() => setOpen(xai)}>Read the studies</button>
+            <a className="textlink" href={xai.github} target="_blank" rel="noopener noreferrer" aria-label={`${xai.title} on GitHub`}>GitHub</a>
           </div>
-          <div className="flex flex-wrap gap-2 shrink-0">
-            <Button size="sm" icon="doc" onClick={() => setOpen(xai)}>Read the studies</Button>
-            <Button size="sm" icon="github" href={xai.github} aria-label={`${xai.title} on GitHub`}>GitHub</Button>
-          </div>
-        </article>
+        </div>
       </div>
       <AnimatePresence>{open && <DetailModal key={open.id} item={open} onClose={close} />}</AnimatePresence>
     </section>

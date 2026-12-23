@@ -1,80 +1,65 @@
 'use client'
-// Full-screen opening: particle network over the gradient mesh, the name, a typed line, and the apps that are live right now.
-import { useEffect, useState } from 'react'
-import { Particles } from './Ambient'
-import { Button } from './ui'
-import { ABOUT, PROJECTS } from '../data/projects'
-
-function Typed({ words }) {
-  const [i, setI] = useState(0)
-  const [text, setText] = useState(words[0])
-  const [deleting, setDeleting] = useState(false)
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const word = words[i % words.length]
-    let t
-    if (!deleting && text === word) t = setTimeout(() => setDeleting(true), 1900)
-    else if (deleting && text === '') { setDeleting(false); setI((n) => n + 1) }
-    else t = setTimeout(() => setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1)), deleting ? 32 : 62)
-    return () => clearTimeout(t)
-  }, [text, deleting, i, words])
-  return (
-    <>
-      <span className="sr-only">{words.join(' ')}</span>
-      <span aria-hidden="true" className="grad-text">{text}</span>
-      <span aria-hidden="true" className="caret" />
-    </>
-  )
-}
+import { Button, Icon } from './ui'
+import { Stroke, replayInk } from './Ink'
+import { PROFILE } from '../data/content'
+import { PROJECTS } from '../data/projects'
 
 export default function Hero() {
   const live = PROJECTS.filter((p) => p.live)
   return (
-    <section id="home" className="relative min-h-[100svh] flex items-center overflow-hidden" aria-labelledby="hero-name">
-      <Particles className="[mask-image:radial-gradient(ellipse_62%_55%_at_50%_48%,rgb(0_0_0/.22)_35%,black_80%)]" />
-      <div className="relative z-10 w-full max-w-page mx-auto px-5 md:px-8 pt-28 pb-16 text-center">
-        <p className="rise text-muted text-[15px] md:text-[16px]" style={{ '--d': '.05s' }}>
-          {ABOUT.headline}
-        </p>
-        <h1 id="hero-name" className="rise mt-5 font-disp font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(42px,8.4vw,112px)]" style={{ '--d': '.15s' }}>
-          <span className="name-sheen">Vamshi Krishna<br />Balupari</span>
-        </h1>
-        <p className="rise mt-7 font-disp font-medium text-[clamp(20px,2.6vw,32px)] tracking-[-0.01em] min-h-[1.4em]" style={{ '--d': '.35s' }}>
-          I build <Typed words={ABOUT.typed} />
-        </p>
-        <p className="rise mt-5 mx-auto max-w-[60ch] text-muted text-[16.5px] md:text-[17.5px] leading-relaxed" style={{ '--d': '.45s' }}>
-          {ABOUT.intro}
-        </p>
-        <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ '--d': '.55s' }}>
-          <Button href="#projects" variant="grad">See my projects</Button>
-          <Button href="#contact" variant="glass">Get in touch</Button>
+    <section id="home" aria-labelledby="hero-title" className="pt-[190px] md:pt-[236px] pb-16 md:pb-24">
+      <div className="max-w-page mx-auto px-5 md:px-8">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-16 lg:gap-14 items-center">
+          <div>
+            <p className="text-[16px] text-muted">AI Engineer</p>
+            <h1 id="hero-title" className="mt-3 font-disp font-normal text-[clamp(42px,6.3vw,84px)] leading-[1.02] tracking-[-0.032em]">
+              <span className="relative inline-block">
+                I build AI that reads
+                <Stroke ink="teal" viewBox="0 0 40 40" start={[0.1, 0.9]} className="hidden sm:block w-[.5em] h-[.5em] -right-[.56em] -top-[.1em]">
+                  <path pathLength="1" strokeWidth="4.5" d="M3 26 L 7 6" style={{ '--t': '.2s' }} />
+                  <path pathLength="1" strokeWidth="4.5" d="M14 30 L 28 10" style={{ '--t': '.2s', '--w': '.14s' }} />
+                  <path pathLength="1" strokeWidth="4.5" d="M19 38 L 38 31" style={{ '--t': '.2s', '--w': '.28s' }} />
+                </Stroke>
+              </span>
+              <br />
+              <span className="relative inline-block">
+                before it answers.
+                <Stroke ink="indigo" viewBox="0 0 400 24" start={[0, 0.5]} className="left-0 w-full h-[.24em] -bottom-[.13em]">
+                  <path pathLength="1" strokeWidth="7" d="M4 14 C 90 4, 260 3, 395 9" style={{ '--t': '.5s' }} />
+                  <path pathLength="1" strokeWidth="5" d="M395 9 C 320 12, 260 15, 210 21" style={{ '--t': '.3s', '--w': '.46s' }} />
+                </Stroke>
+              </span>
+            </h1>
+            <p className="mt-9 font-serif text-[21px] md:text-[23px] leading-[1.5] text-ink/85 max-w-[36em]">
+              Code, contracts, policies, a day’s plans. I’m Vamshi, and for 5+ years I’ve built AI agents, full-stack apps, and the data pipelines underneath them.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button href="#work" variant="grad">See my work</Button>
+              <Button href="#research">Read my paper</Button>
+              <Button href={`mailto:${PROFILE.email}`}>Email me</Button>
+            </div>
+          </div>
+          <div className="relative w-[250px] md:w-[310px] mx-auto">
+            <img src="/images/profile.webp" width="480" height="480" alt="Vamshi Krishna Balupari" className="w-full aspect-square rounded-full object-cover" />
+            <Stroke ink="orange" viewBox="0 0 200 200" start={[0.86, 0.1]} className="-inset-[8%] w-[116%] h-[116%]">
+              <path pathLength="1" strokeWidth="5.5" d="M172 34 C 140 2, 72 -2, 34 38 C -4 78, 2 150, 54 182 C 106 212, 184 182, 194 116 C 200 70, 170 26, 118 12" style={{ '--t': '.95s' }} />
+              <path pathLength="1" strokeWidth="3" d="M118 12 C 84 4, 46 14, 22 48" style={{ '--t': '.35s', '--w': '.86s' }} />
+            </Stroke>
+            <button type="button" onClick={replayInk} aria-label="Replay the ink animation" title="Replay the ink" className="motion-reduce:hidden absolute -right-3 bottom-0 grid place-items-center w-11 h-11 rounded-full text-muted hover:text-ink hover:-rotate-45 transition">
+              <Icon name="flip" className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        <div className="rise mt-14 md:mt-16" style={{ '--d': '.75s' }}>
-          <p className="text-[13.5px] text-muted mb-3 flex items-center justify-center gap-2">
-            <span className="pulse" aria-hidden="true" /> Live right now. Click one to try it.
-          </p>
-          <ul className="flex flex-wrap justify-center gap-2">
+        <div className="mt-20 md:mt-28 border-t border-ink/15 pt-6 md:flex gap-10">
+          <h2 className="text-[16px] font-semibold shrink-0 md:w-[190px] md:pt-2">Running right now</h2>
+          <ul className="mt-3 md:mt-0 flex flex-wrap gap-x-8 gap-y-1">
             {live.map((p) => (
-              <li key={p.id}>
-                <a
-                  href={p.live.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-9 pl-3 pr-3.5 rounded-full glass text-[13.5px] hover:border-tint/25 hover:bg-tint/[0.08] transition"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-live" aria-hidden="true" />
-                  {p.title}
-                  <span className="sr-only">(opens the live app in a new tab)</span>
-                </a>
-              </li>
+              <li key={p.id}><a href={p.live.href} target="_blank" rel="noopener noreferrer" className="textlink !font-serif !font-normal !text-[21px]">{p.title}<span className="sr-only"> (opens the live app in a new tab)</span></a></li>
             ))}
           </ul>
         </div>
       </div>
-      <a href="#about" aria-label="Scroll to About" className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:grid place-items-center w-7 h-11 rounded-full border border-tint/25">
-        <span className="w-1 h-2 rounded-full bg-tint/70 animate-bounce" />
-      </a>
     </section>
   )
 }
