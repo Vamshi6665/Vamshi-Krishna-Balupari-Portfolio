@@ -4,11 +4,10 @@
 
 export const ROLES = [
   {
-    org: 'CloudAspirers',
-    mark: 'CA',
-    legal: 'Client: Boston Scientific',
+    org: 'Boston Scientific',
+    mark: 'BS',
     role: 'Software Developer',
-    front: 'Client work for Boston Scientific.',
+    front: 'Contract role.',
     dates: 'Jan 2026 – Present',
     points: [],
   },

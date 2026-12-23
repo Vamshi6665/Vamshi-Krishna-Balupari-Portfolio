@@ -51,16 +51,35 @@ summary::-webkit-details-marker { display: none; }
 details .plus { transition: transform .25s; }
 details[open] .plus { transform: rotate(45deg); }
 
-.birds { animation: glide 9s ease-in-out infinite alternate; }
-@keyframes glide { from { transform: translate(-30px, 8px); } to { transform: translate(60px, -10px); } }
-.plane { offset-path: path('M330 150 C 520 20, 860 10, 1090 120'); offset-rotate: auto; animation: fly 9s linear infinite; }
-@keyframes fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-
-/* Bring the two cities together when the drawing is cropped at the sides. */
-@media (max-width: 1240px) { .hyd { transform: translateX(232px); } .mo { transform: translateX(-196px); } }
+/* Cricket scene. --loop is one ball: bowl at 8%, bat meets ball at 30%, SIX from 42%. */
+.scene { --loop: 3.6s; background: linear-gradient(#FFE3C7, #FFF3E2 70%); }
+.ball { offset-path: path('M842 236 Q 800 268 752 332 Q 712 292 664 298 C 740 150, 960 -10, 1260 -70'); offset-rotate: 0deg; animation: ball var(--loop) linear infinite; }
+@keyframes ball { 0%, 7.9% { offset-distance: 0%; opacity: 0; } 8% { offset-distance: 0%; opacity: 1; } 30% { offset-distance: 25%; } 60% { offset-distance: 100%; opacity: 1; } 60.1%, 100% { offset-distance: 100%; opacity: 0; } }
+.bat { transform-origin: 619px 262px; animation: bat var(--loop) ease-in-out infinite; }
+@keyframes bat { 0%, 23% { transform: rotate(128deg); } 30% { transform: rotate(-48deg); } 37%, 62% { transform: rotate(-150deg); } 78%, 100% { transform: rotate(128deg); } }
+.bowl { transform-origin: 860px 274px; animation: bowl var(--loop) linear infinite; }
+@keyframes bowl { 0% { transform: rotate(120deg); } 8% { transform: rotate(-30deg); } 14%, 70% { transform: rotate(-160deg); } 100% { transform: rotate(-240deg); } }
+.six { transform-box: fill-box; transform-origin: center; animation: six var(--loop) ease-out infinite; }
+@keyframes six { 0%, 41% { transform: scale(0); } 50% { transform: scale(1.18); } 56%, 94% { transform: scale(1); } 100% { transform: scale(0); } }
+.run { transform-box: fill-box; transform-origin: bottom; animation: run 3.2s ease-in-out infinite alternate; }
+@keyframes run { from { transform: scaleY(.86); } to { transform: scaleY(1.1); } }
+.lamp { animation: lamp 1.6s ease-in-out infinite alternate; }
+@keyframes lamp { from { opacity: .55; } to { opacity: 1; } }
+.blink { transform-box: fill-box; transform-origin: center; animation: blink 3.1s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.ride { animation: ride 7s linear infinite; }
+@keyframes ride { from { transform: translateX(-160px); } to { transform: translateX(1560px); } }
+.bump { animation: bump .32s ease-in-out infinite alternate; }
+@keyframes bump { to { transform: translateY(-2.5px); } }
+.spin { animation: spin .5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.puff { animation: puff .7s ease-out infinite; } .puff.p2 { animation-delay: -.35s; }
+@keyframes puff { from { transform: translateX(10px); opacity: .9; } to { transform: translateX(-22px); opacity: 0; } }
+.steam { animation: steam 1.8s ease-out infinite; }
+@keyframes steam { from { transform: translateY(8px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-10px); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .plane { offset-distance: 55%; }
+  .ball { offset-distance: 48%; } .bat { transform: rotate(-110deg); } .bowl { transform: rotate(-150deg); } .ride { transform: translateX(1010px); }
 }
