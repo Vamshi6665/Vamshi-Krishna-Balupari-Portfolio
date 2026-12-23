@@ -13,7 +13,7 @@ export function Contact() {
   return (
     <section id="contact" className="relative z-10 py-20 md:py-28 overflow-hidden border-t border-tint/[0.06]" aria-labelledby="contact-title">
       <div className="absolute inset-0 bg-[rgb(var(--bg)/.55)]" aria-hidden="true" />
-      <Particles density={16000} max={70} />
+      <Particles density={14000} max={80} />
       <div className="relative max-w-page mx-auto px-5 md:px-8">
         <SectionTitle
           id="contact-title"

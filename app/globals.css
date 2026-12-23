@@ -82,16 +82,16 @@ section[id] { scroll-margin-top: 72px; }
 }
 .glass { background: rgb(var(--bg-2) / 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgb(var(--tint) / 0.1); }
 
-/* Ambient mesh: three slow blobs, a cursor glow, and film grain */
+/* Ambient mesh: three drifting blobs, a cursor glow, and film grain */
 .mesh { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .mesh .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; will-change: transform; }
 :root[data-palette='sunrise'] .mesh .blob { opacity: .2; }
 :root[data-palette='sunrise'] .mesh .b3 { opacity: .14; }
 :root[data-palette='sunrise'] .grain { opacity: .04; mix-blend-mode: multiply; }
 :root[data-palette='sunrise'] .glass { background: rgb(255 255 255 / .72); box-shadow: 0 10px 30px -18px rgb(var(--g1) / .35); }
-.mesh .b1 { width: 52vw; height: 52vw; left: -14vw; top: -18vw; background: rgb(var(--g1)); animation: drift1 26s ease-in-out infinite alternate; }
-.mesh .b2 { width: 44vw; height: 44vw; right: -12vw; top: 18vh; background: rgb(var(--g2)); opacity: .32; animation: drift2 32s ease-in-out infinite alternate; }
-.mesh .b3 { width: 40vw; height: 40vw; left: 22vw; bottom: -22vw; background: rgb(var(--g3)); opacity: .22; animation: drift3 38s ease-in-out infinite alternate; }
+.mesh .b1 { width: 52vw; height: 52vw; left: -14vw; top: -18vw; background: rgb(var(--g1)); animation: drift1 11s ease-in-out infinite alternate; }
+.mesh .b2 { width: 44vw; height: 44vw; right: -12vw; top: 18vh; background: rgb(var(--g2)); opacity: .32; animation: drift2 13s ease-in-out infinite alternate; }
+.mesh .b3 { width: 40vw; height: 40vw; left: 22vw; bottom: -22vw; background: rgb(var(--g3)); opacity: .22; animation: drift3 15s ease-in-out infinite alternate; }
 .mesh .cursor { position: absolute; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%;
   background: radial-gradient(closest-side, rgb(var(--g1) / .22), transparent 70%); transform: translate3d(var(--mx, 50vw), var(--my, 30vh), 0); transition: transform .25s ease-out; }
 .mesh .veil { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 0%, transparent 0%, rgb(var(--bg) / .55) 60%, rgb(var(--bg) / .85) 100%); }
@@ -133,7 +133,7 @@ section[id] { scroll-margin-top: 72px; }
 .flip-back { transform: rotateY(180deg); }
 
 /* Flow line in client diagrams */
-.flow-line { background: linear-gradient(90deg, rgb(var(--g1) / .0), rgb(var(--g1) / .9), rgb(var(--g2) / .9), rgb(var(--g2) / 0)); background-size: 200% 100%; animation: flow 3.5s linear infinite; }
+.flow-line { background: linear-gradient(90deg, rgb(var(--g1) / .0), rgb(var(--g1) / .9), rgb(var(--g2) / .9), rgb(var(--g2) / 0)); background-size: 200% 100%; animation: flow 1.8s linear infinite; }
 @keyframes flow { from { background-position: 200% 0; } to { background-position: 0 0; } }
 
 /* Project preview mask (hover overlay, after the reference grid) */

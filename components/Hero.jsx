@@ -31,7 +31,7 @@ export default function Hero() {
   const live = PROJECTS.filter((p) => p.live)
   return (
     <section id="home" className="relative min-h-[100svh] flex items-center overflow-hidden" aria-labelledby="hero-name">
-      <Particles className="[mask-image:radial-gradient(ellipse_62%_55%_at_50%_48%,transparent_35%,black_80%)]" />
+      <Particles className="[mask-image:radial-gradient(ellipse_62%_55%_at_50%_48%,rgb(0_0_0/.22)_35%,black_80%)]" />
       <div className="relative z-10 w-full max-w-page mx-auto px-5 md:px-8 pt-28 pb-16 text-center">
         <p className="rise text-muted text-[15px] md:text-[16px]" style={{ '--d': '.05s' }}>
           {ABOUT.headline}

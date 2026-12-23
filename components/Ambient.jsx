@@ -1,5 +1,5 @@
 'use client'
-// The ambient layer behind every section: three slow gradient blobs, a soft glow that follows the cursor, and film grain.
+// The ambient layer behind every section: three drifting gradient blobs, a soft glow that follows the cursor, and film grain.
 // Plus <Particles />, the node-and-line network used in the hero and contact bands (after the reference portfolio).
 import { useEffect, useRef } from 'react'
 
@@ -41,16 +41,17 @@ function readRGB(name) {
   return v.length === 3 && v.every((n) => !Number.isNaN(n)) ? v : [180, 160, 255]
 }
 
-// A connected-node field. Nodes drift, link to neighbours, and lean toward the pointer.
+// A connected-node field. Nodes travel at a steady speed (px per second, so it looks the same on 60 and 120 Hz screens),
+// link to neighbours, and steer toward the pointer.
 // Pauses when off screen; draws a single still frame for reduced-motion visitors.
-export function Particles({ className = '', density = 13000, max = 90 }) {
+export function Particles({ className = '', density = 12000, max = 110 }) {
   const canvasRef = useRef(null)
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let w = 0, h = 0, dpr = 1, nodes = [], raf = 0, running = false
+    let w = 0, h = 0, dpr = 1, nodes = [], raf = 0, running = false, last = 0
     let colors = [readRGB('--g1'), readRGB('--g2'), readRGB('--g3')]
     const mouse = { x: -9999, y: -9999 }
 
@@ -61,24 +62,31 @@ export function Particles({ className = '', density = 13000, max = 90 }) {
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       const n = Math.min(max, Math.round((w * h) / density))
-      nodes = Array.from({ length: n }, (_, i) => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-        r: 1.2 + Math.random() * 2.2, c: i % 3,
-      }))
+      const small = w < 640
+      nodes = Array.from({ length: n }, (_, i) => {
+        const speed = small ? 45 + Math.random() * 55 : 80 + Math.random() * 100
+        const angle = Math.random() * Math.PI * 2
+        return {
+          x: Math.random() * w, y: Math.random() * h,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, speed,
+          r: (small ? 1.5 : 2) + Math.random() * (small ? 3 : 5), c: i % 3,
+        }
+      })
     }
 
-    const draw = () => {
+    const draw = (dt = 0) => {
       ctx.clearRect(0, 0, w, h)
-      const link = Math.min(170, Math.max(110, w / 9))
+      const link = Math.min(210, Math.max(120, w / 7))
       for (const p of nodes) {
         if (!reduce) {
           const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy)
-          if (d < 180) { p.vx += (dx / d) * 0.012; p.vy += (dy / d) * 0.012 }
-          p.vx *= 0.995; p.vy *= 0.995
-          p.x += p.vx; p.y += p.vy
-          if (p.x < 0 || p.x > w) p.vx *= -1
-          if (p.y < 0 || p.y > h) p.vy *= -1
+          if (d > 1 && d < 220) { p.vx += (dx / d) * 160 * dt; p.vy += (dy / d) * 160 * dt }
+          // Steering changes direction only; every node keeps its own speed.
+          const k = p.speed / (Math.hypot(p.vx, p.vy) || 1)
+          p.vx *= k; p.vy *= k
+          p.x += p.vx * dt; p.y += p.vy * dt
+          if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx) } else if (p.x > w) { p.x = w; p.vx = -Math.abs(p.vx) }
+          if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy) } else if (p.y > h) { p.y = h; p.vy = -Math.abs(p.vy) }
         }
       }
       for (let i = 0; i < nodes.length; i++) {
@@ -87,14 +95,14 @@ export function Particles({ className = '', density = 13000, max = 90 }) {
           const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y)
           if (d < link) {
             const [r, g, bl] = colors[a.c]
-            ctx.strokeStyle = `rgba(${r},${g},${bl},${(1 - d / link) * 0.35})`
-            ctx.lineWidth = 0.8
+            ctx.strokeStyle = `rgba(${r},${g},${bl},${(1 - d / link) * 0.6})`
+            ctx.lineWidth = 1.1
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
           }
         }
         const md = Math.hypot(mouse.x - a.x, mouse.y - a.y)
-        if (md < 200) {
-          ctx.strokeStyle = `rgba(${colors[0].join(',')},${(1 - md / 200) * 0.3})`
+        if (md < 240) {
+          ctx.strokeStyle = `rgba(${colors[0].join(',')},${(1 - md / 240) * 0.6})`
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke()
         }
       }
@@ -105,8 +113,8 @@ export function Particles({ className = '', density = 13000, max = 90 }) {
       }
     }
 
-    const loop = () => { draw(); if (running) raf = requestAnimationFrame(loop) }
-    const start = () => { if (reduce) { draw(); return } if (!running) { running = true; loop() } }
+    const loop = (now) => { draw(last ? Math.min((now - last) / 1000, 0.2) : 0); last = now; if (running) raf = requestAnimationFrame(loop) }
+    const start = () => { if (reduce) { draw(); return } if (!running) { running = true; last = 0; raf = requestAnimationFrame(loop) } }
     const stop = () => { running = false; cancelAnimationFrame(raf) }
 
     seed(); start()
